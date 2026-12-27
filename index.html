@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<script>
+// Aperta dall'icona: va subito all'app.
+const APP = "https://script.google.com/macros/s/AKfycbzbTDb09jXDTkGdHE4UIYYKEayTIZobjb613szn5XmKkQh-p6Es6v5OQER6dEPgMSlA/exec";
+const daIcona = /[?&]apri/.test(location.search) || navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+if (daIcona) location.replace(APP);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>ClickSardegna</title><meta name="apple-mobile-web-app-title" content="ClickSardegna"><meta name="theme-color" content="#0063ae">
+<link rel="apple-touch-icon" sizes="180x180" href="icona-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icona-192.png">
+<style>
+*{box-sizing:border-box;margin:0}body{font:19px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0c2540;background:#fff}
+main{max-width:520px;margin:auto;padding:36px 24px 60px}
+.ic{display:block;width:112px;height:112px;border-radius:25px;margin-bottom:22px}
+h1{font-size:31px;line-height:1.15;letter-spacing:-.01em;margin-bottom:8px}h2{font-size:22px;margin:32px 0 12px}
+.sub{color:#4a5d72}
+ol{padding:0;list-style:none;counter-reset:n}li{counter-increment:n;display:grid;grid-template-columns:38px 1fr;gap:14px;padding:14px 0;border-top:1px solid #d5e0ec}
+li:before{content:counter(n);width:38px;height:38px;border-radius:50%;background:#e8f0fa;color:#0063ae;font-weight:700;display:grid;place-items:center}
+li svg{width:22px;height:22px;vertical-align:-4px;color:#0063ae}
+button{width:100%;min-height:56px;border:0;border-radius:14px;background:#0063ae;color:#fff;font:700 19px/1.2 inherit;font-family:inherit;margin-top:24px}
+a{color:#0063ae}.fine{margin-top:28px}[hidden]{display:none!important}
+</style></head><body><main>
+<img class="ic" src="icona-180.png" alt="Icona ClickSardegna">
+<h1>Metti ClickSardegna sul telefono</h1><p class="sub">Si fa una volta sola. Poi apri la tua area toccando l'icona.</p>
+<section id="ios"><h2>Su iPhone</h2><ol>
+<li><div>Tocca <strong>Condividi</strong> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>. Se non lo vedi, tocca prima i tre puntini.</div></li>
+<li><div>Scorri e tocca <strong>Aggiungi alla schermata Home</strong>.</div></li><li><div>Tocca <strong>Aggiungi</strong>.</div></li></ol>
+<p class="sub">Se la voce non c'è, apri questa pagina con Safari.</p></section>
+<section id="android"><h2>Su Android</h2><button id="inst" hidden>Installa l'icona</button><div id="mano"><ol>
+<li><div>In Chrome tocca i <strong>tre puntini</strong> in alto a destra.</div></li><li><div>Tocca <strong>Aggiungi a schermata Home</strong>.</div></li><li><div>Conferma con <strong>Installa</strong> o <strong>Aggiungi</strong>.</div></li></ol></div></section>
+<p id="fatto" hidden role="status"><strong>Fatto.</strong> Trovi l'icona sul telefono.</p>
+<p class="fine"><a href="https://script.google.com/macros/s/AKfycbzbTDb09jXDTkGdHE4UIYYKEayTIZobjb613szn5XmKkQh-p6Es6v5OQER6dEPgMSlA/exec">Torna all'app</a></p>
+</main><script>
+const $ = i => document.getElementById(i), ua = navigator.userAgent;
+const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), droid = /Android/.test(ua);
+if (ios) $("android").hidden = true;
+if (droid) $("ios").hidden = true;
+// iPhone: l'icona salva l'indirizzo della pagina, quindi deve essere quello che apre l'app.
+if (ios && !daIcona) history.replaceState(null, "", "?apri=1");
+else if (!ios) { const l = document.createElement("link"); l.rel = "manifest"; l.href = "manifest.json"; document.head.append(l); }
+let ev; addEventListener("beforeinstallprompt", e => { if (!droid) return; e.preventDefault(); ev = e; $("inst").hidden = false; $("mano").hidden = true; });
+$("inst").onclick = async () => { if (!ev) return; ev.prompt(); const r = await ev.userChoice; ev = null; $("inst").hidden = true; if (r.outcome !== "accepted") $("mano").hidden = false; };
+addEventListener("appinstalled", () => { $("android").hidden = true; $("fatto").hidden = false; });
+</script></body></html>
